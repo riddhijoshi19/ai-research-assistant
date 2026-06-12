@@ -24,3 +24,4 @@ backend/app/storage/uploaded_pdfs/
 
 # Vector Database
 backend/app/storage/chroma_db/
+backend/backend/
