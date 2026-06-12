@@ -1,7 +1,7 @@
 from pathlib import Path
 import chromadb
 
-CHROMA_DB_DIR = Path("backend/app/storage/chroma_db")
+CHROMA_DB_DIR = Path("app/storage/chroma_db")
 COLLECTION_NAME = "research_documents"
 
 client = chromadb.PersistentClient(path=str(CHROMA_DB_DIR))
