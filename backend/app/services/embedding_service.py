@@ -1,22 +1,29 @@
-from sentence_transformers import SentenceTransformer
+import os
+from dotenv import load_dotenv
+from google import genai
 
+load_dotenv()
 
-model = SentenceTransformer("all-MiniLM-L6-v2")
+client = genai.Client(api_key=os.getenv("GEMINI_API_KEY"))
 
 
 def create_embedding(text: str) -> list[float]:
-    embedding = model.encode(text)
-    return embedding.tolist()
+    response = client.models.embed_content(
+        model="gemini-embedding-001",
+        contents=text
+    )
+
+    return response.embeddings[0].values
 
 
 def create_embeddings_for_chunks(chunks: list[dict]) -> list[dict]:
     embedded_chunks = []
 
-    for index, chunk in enumerate(chunks):
+    for chunk in chunks:
         embedding = create_embedding(chunk["text"])
 
         embedded_chunks.append({
-            "chunk_id": index,
+            "chunk_id": chunk["chunk_id"],
             "page_number": chunk["page_number"],
             "text": chunk["text"],
             "embedding": embedding
