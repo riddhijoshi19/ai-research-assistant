@@ -1,151 +1,49 @@
-# 📚 AI Research Assistant
+# AI Research Assistant
 
-A multi-document Retrieval-Augmented Generation (RAG) system that enables users to upload PDFs, perform semantic search, and receive citation-backed answers generated using Google's Gemini models.
+Ask questions across PDFs, compare vector search with graph-assisted retrieval, and open the exact page behind an answer. A single-workspace portfolio prototype built with Streamlit, FastAPI, Gemini, ChromaDB, SQLite, and PyMuPDF.
 
----
+## What it does
 
-## 🚀 Features
+- Indexes searchable PDFs, skips identical uploads, and lets you remove documents and their indexed evidence.
+- Offers vector retrieval and GraphRAG with vector fallback. Compare their top passages without generating another answer.
+- Shows cited PDF pages and saves the most recent 50 exchanges on the local Docker volume. New questions retrieve independently of prior chat.
+- Uses a small custom graph: Gemini proposes links during indexing, and the app checks that each supporting quote exists in the original passage. Exact entity mentions seed a search up to two hops; vector results fill unused slots. This is not Microsoft's GraphRAG package.
 
-✅ Upload and process PDF documents
+## Run locally
 
-✅ Extract and chunk document content
+Install Docker Desktop, then use PowerShell in the project directory:
 
-✅ Generate vector embeddings using Gemini Embeddings
-
-✅ Store embeddings in ChromaDB
-
-✅ Perform semantic similarity search
-
-✅ Retrieve relevant document chunks
-
-✅ Generate citation-backed answers with Gemini
-
-✅ Multi-document retrieval support
-
-✅ Streamlit-based user interface
-
----
-
-## 🏗️ Architecture
-
-```text
-PDF Upload
-    │
-    ▼
-PyMuPDF Text Extraction
-    │
-    ▼
-Recursive Text Chunking
-    │
-    ▼
-Gemini Embeddings
-    │
-    ▼
-ChromaDB Vector Store
-    │
-    ▼
-Similarity Search
-    │
-    ▼
-Relevant Chunks Retrieval
-    │
-    ▼
-Gemini 2.5 Flash
-    │
-    ▼
-Answer + Citations
+```powershell
+Copy-Item .env.example .env
+notepad .env
+docker compose up -d --build
 ```
 
----
+Put your own `GEMINI_API_KEY` in `.env`. Keep it out of Git. Open http://localhost:8501.
+Both published ports bind to localhost. `docker compose stop` stops the app without removing the library volume. Don't use `down -v` if you want to keep it.
 
-## 🛠️ Tech Stack
+## Try the demo
 
-### Backend
+Add `01-atlas-booking-guide.pdf` and `02-ledger-authorization-runbook.pdf` from `benchmark/documents/` with relationship indexing on. Ask:
 
-* FastAPI
-* Python
+> What happens to an Atlas Booking Service reservation if Harbor Fraud Checker doesn’t respond? Cite both documents.
 
-### AI / RAG
+Open the source pages, then expand **Compare retrieval** in the sidebar to inspect the two rankings. Removal is opt-in and also clears saved answers that used the removed PDF. Never upload personal or work files into a shared demo.
 
-* Gemini 2.5 Flash
-* Gemini Embeddings
-* ChromaDB
-* LangChain Text Splitters
+## What the benchmark showed
 
-### Document Processing
+At a two-passage budget, the live run found all labeled source pages on **7/10** answerable questions using vector retrieval and **6/10** using GraphRAG. Both were **5/5** on single-page questions. Graph-assisted retrieval helped in the original two-document example but did not beat the baseline on the larger set. This is a small retrieval test, not an answer-quality result.
 
-* PyMuPDF
+[Benchmark report](benchmark/REPORT.md) · [Reproduce the test](benchmark/README.md)
 
-### Frontend
-
-* Streamlit
-
----
-
-## 📂 Project Structure
+## Architecture
 
 ```text
-backend/
-│
-├── app/
-│   ├── api/
-│   ├── services/
-│   ├── db/
-│   └── storage/
-│
-└── requirements.txt
-
-frontend/
-│
-├── streamlit_app.py
-└── requirements.txt
+Streamlit → FastAPI → Chroma vector search ──────────┐
+                    → SQLite graph → source chunks ──┴→ Gemini → answer + citations
+                    → original PDF page image
 ```
 
----
+## Azure deployment
 
-## 🔍 Example Workflow
-
-1. Upload one or more PDFs
-2. Documents are parsed and chunked
-3. Gemini generates embeddings
-4. Embeddings are stored in ChromaDB
-5. User asks a question
-6. Relevant chunks are retrieved
-7. Gemini generates a grounded answer
-8. Citations are returned with the response
-
----
-
-## 📈 Future Improvements
-
-* User Authentication
-* PostgreSQL Metadata Registry
-* Hybrid Search (Keyword + Vector)
-* Conversational Memory
-* Source Comparison Across Documents
-* Cloud Deployment
-* LangChain Refactor
-
----
-
-## 🎯 Key Concepts Demonstrated
-
-* Retrieval-Augmented Generation (RAG)
-* Vector Databases
-* Semantic Search
-* Embedding Models
-* Chunking Strategies
-* Similarity Search
-* Prompt Engineering
-* LLM Grounding
-* FastAPI Development
-
----
-
-## 👨‍💻 Author
-
-Riddhi Joshi
-
-AI & Data Science Engineer
-
-Mumbai, India
+[Deploy both services on Azure Container Apps](docs/AZURE.md). The hosted design is a private, single-user demo: authenticated Streamlit frontend, internal FastAPI backend, runtime secrets, and disposable cloud storage. This repository does not claim a verified Azure deployment.

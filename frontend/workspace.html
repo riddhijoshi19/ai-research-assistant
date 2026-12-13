@@ -1,0 +1,37 @@
+<style>
+:root { --ra-header-height: 3.75rem; }
+header[data-testid="stHeader"] { background: transparent; pointer-events: none; }
+[data-testid="stToolbar"] { pointer-events: none; }
+[data-testid="stHeader"] button { color: #f1f5f9; pointer-events: auto; }
+[data-testid="stToolbar"] [data-testid="stAppDeployButton"] { display: none; }
+.stMainBlockContainer.block-container {
+  max-width: none; padding: 0 clamp(1rem, 4vw, 3rem) 3.5rem;
+}
+.stMain .stElementContainer:has(.ra-brand) {
+  position: sticky; top: 0; z-index: 5;
+}
+.ra-brand {
+  min-height: var(--ra-header-height);
+  margin-inline: calc(-1 * clamp(1rem, 4vw, 3rem));
+  padding-inline: clamp(3.5rem, 7vw, 5.5rem) 3rem;
+  display: flex; align-items: center;
+  background: #172432; border-bottom: 1px solid #33485b;
+}
+.ra-brand a, .ra-brand a:visited {
+  display: inline-flex; align-items: center; gap: .65rem;
+  color: #f1f5f9; text-decoration: none;
+  font: 650 clamp(.91rem, 2.8vw, 1.06rem)/1.2 system-ui, sans-serif;
+}
+.ra-brand a:hover { color: #a7edda; }
+.ra-brand a:focus-visible { outline: 2px solid #a7edda; outline-offset: 5px; border-radius: 2px; }
+.ra-mark {
+  display: grid; place-items: center; width: 1.72rem; height: 1.72rem; flex: none;
+  border: 1px solid #78c3af; border-radius: .38rem;
+  color: #a7edda; font: 700 .72rem/1 system-ui, sans-serif;
+}
+#ask-your-documents { scroll-margin-top: calc(var(--ra-header-height) + 1.5rem); }
+[data-testid="stSidebarContent"] { padding-top: .6rem; }
+</style>
+<div class="ra-brand" role="banner">
+  <a href="#ask-your-documents" target="_self"><span class="ra-mark" aria-hidden="true">RA</span>AI Research Assistant</a>
+</div>

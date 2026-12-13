@@ -1,8 +1,12 @@
-from pathlib import Path
+from threading import Lock
+
+from app.db.graph_store import data_dir
 import chromadb
 
-CHROMA_DB_DIR = Path("app/storage/chroma_db")
+CHROMA_DB_DIR = data_dir() / "chroma_db"
 COLLECTION_NAME = "research_documents"
+# Serialize index publication and removal within the single API process.
+library_write_lock = Lock()
 
 client = chromadb.PersistentClient(path=str(CHROMA_DB_DIR))
 
@@ -70,3 +74,20 @@ def search_similar_chunks(
         })
 
     return retrieved_chunks
+
+
+def get_chunks_by_id(ids: list[str]) -> dict:
+    results = collection.get(ids=ids, include=["documents", "metadatas"])
+    return {
+        chunk_key: {
+            "document_id": metadata["document_id"],
+            "filename": metadata.get("filename", "unknown"),
+            "page_number": metadata["page_number"],
+            "chunk_id": metadata["chunk_id"],
+            "text": text,
+            "distance": None,
+        }
+        for chunk_key, text, metadata in zip(
+            results["ids"], results["documents"], results["metadatas"]
+        )
+    }

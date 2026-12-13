@@ -1,0 +1,17 @@
+[
+ {"id":"S01","type":"single","q":"What details are stored in an authorization support record, and what details are excluded?","answer":"Reference number and outcome are stored; card details are excluded.","pages":[[2,1]]},
+ {"id":"S02","type":"single","q":"After how long does Harbor Fraud Checker escalate a flagged authorization to manual review, and what is the name of that queue?","answer":"After ten minutes, to Harbor Exceptions.","pages":[[3,1]]},
+ {"id":"S03","type":"single","q":"What does Beacon Rules Service do if a new rules bundle fails signature verification?","answer":"Rejects the new bundle and keeps the last verified bundle active.","pages":[[4,1]]},
+ {"id":"S04","type":"single","q":"How often does the verified rules cache refresh?","answer":"Every fifteen minutes.","pages":[[4,2]]},
+ {"id":"S05","type":"single","q":"Which service receives the payment authorization request from Atlas Booking Service?","answer":"Ledger Payment Service.","pages":[[1,2]]},
+ {"id":"M01","type":"multi","q":"What happens to an Atlas Booking Service reservation if Harbor Fraud Checker doesn’t respond? Cite both documents.","answer":"Ledger leaves payment authorization pending, so Atlas does not confirm the reservation.","pages":[[1,2],[2,2]],"demo":true},
+ {"id":"M02","type":"multi","q":"If Beacon Rules Service becomes unavailable, what happens to the payment authorization? Explain the intermediate step.","answer":"Harbor returns no fraud decision; without it, Ledger keeps the authorization pending.","pages":[[3,2],[2,2]]},
+ {"id":"M03","type":"multi","q":"Name the fraud-check dependency of the payment service and give the manual-review queue that dependency uses for flagged authorizations.","answer":"Ledger depends on Harbor Fraud Checker, which escalates to Harbor Exceptions.","pages":[[2,2],[3,1]]},
+ {"id":"M04","type":"multi","q":"Which service does the fraud checker depend on, and at what interval does that upstream service refresh its verified rules cache?","answer":"Harbor depends on Beacon Rules Service, whose cache refreshes every fifteen minutes.","pages":[[3,2],[4,2]]},
+ {"id":"M05","type":"multi","q":"Name the service Atlas Booking Service calls at checkout, and list the three authorization outcome states documented by that service.","answer":"Atlas calls Ledger Payment Service; outcomes are approved, declined, and pending.","pages":[[1,2],[2,1]]},
+ {"id":"U01","type":"unanswerable","q":"How many automatic retries does Ledger Payment Service make before returning a failure?","answer":"The PDFs don’t specify any automatic retry count.","pages":[]},
+ {"id":"U02","type":"unanswerable","q":"What is Atlas Booking Service’s monthly uptime target?","answer":"The PDFs don’t specify an uptime target.","pages":[]},
+ {"id":"U03","type":"unanswerable","q":"What programming language is Harbor Fraud Checker implemented in?","answer":"The PDFs don’t specify an implementation language.","pages":[]},
+ {"id":"U04","type":"unanswerable","q":"What is the maximum verified cache retention time when the configuration provider never recovers?","answer":"The guide describes the next refresh, not a maximum retention time for a prolonged outage.","pages":[]},
+ {"id":"U05","type":"unanswerable","q":"Who is authorized to approve manual exceptions in the Harbor Exceptions queue? Give their names.","answer":"The PDFs mention analysts, but name no authorized approvers.","pages":[]}
+]

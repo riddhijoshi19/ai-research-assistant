@@ -25,3 +25,12 @@ backend/app/storage/uploaded_pdfs/
 # Vector Database
 backend/app/storage/chroma_db/
 backend/backend/
+.venv/
+backend/app/storage/graph.sqlite3*
+.env.*
+!.env.example
+
+# Local workspace state and per-question benchmark outputs
+backend/app/storage/
+benchmark/live-results/
+benchmark/offline-results/

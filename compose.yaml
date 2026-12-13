@@ -1,0 +1,27 @@
+services:
+  backend:
+    build: ./backend
+    environment:
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      RESEARCH_API_TOKEN: ${RESEARCH_API_TOKEN:-}
+    volumes:
+      - research-data:/data
+    ports:
+      - "127.0.0.1:8000:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://localhost:8000/health', timeout=2)"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+  frontend:
+    build: ./frontend
+    environment:
+      RESEARCH_BACKEND_URL: http://backend:8000
+      RESEARCH_API_TOKEN: ${RESEARCH_API_TOKEN:-}
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:8501:8501"
+volumes:
+  research-data:
