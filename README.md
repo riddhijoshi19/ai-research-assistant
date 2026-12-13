@@ -44,6 +44,4 @@ Streamlit → FastAPI → Chroma vector search ──────────┐
                     → original PDF page image
 ```
 
-## Azure deployment
 
-[Deploy both services on Azure Container Apps](docs/AZURE.md). The hosted design is a private, single-user demo: authenticated Streamlit frontend, internal FastAPI backend, runtime secrets, and disposable cloud storage. This repository does not claim a verified Azure deployment.
